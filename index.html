@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhruv Joshi | Computer Engineering Student</title>
+    <meta name="description" content="Portfolio of Dhruv Joshi, a 2nd-year Computer Engineering student learning to build software. Projects, skills and certifications.">
+    <meta name="theme-color" content="#000000">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Dhruv Joshi | Computer Engineering Student">
+    <meta property="og:description" content="Portfolio of Dhruv Joshi, a 2nd-year Computer Engineering student learning to build software. Projects, skills and certifications.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%239046FF'/></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Grid Canvas -->
+    <canvas id="bg-grid" aria-hidden="true"></canvas>
+    
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo"></div>
+                <span class="nav-name">Dhruv Joshi</span>
+            </div>
+            
+            <div class="nav-center" id="navCenter">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="nav-right">
+                <a href="https://github.com/Dhruv9699" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </a>
+                <a href="#contact" class="btn btn-filled">Contact</a>
+            </div>
+            
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-left">
+                <h1 class="hero-title" aria-label="Hi, I'm Dhruv Joshi. Learning to build software, projects and solutions.">
+                    Hi, I'm Dhruv&nbsp;Joshi.<br>
+                    Learning to build<br>
+                    <span class="rotator" id="heroRotator" aria-hidden="true">
+                        <span class="rotator-track">
+                            <!-- software -->
+                            <span class="rotator-item is-active" data-index="0">
+                                <span class="rotator-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                </span>
+                                <span class="rotator-word">software.</span>
+                            </span>
+                            <!-- projects -->
+                            <span class="rotator-item" data-index="1">
+                                <span class="rotator-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z"></path></svg>
+                                </span>
+                                <span class="rotator-word">projects.</span>
+                            </span>
+                            <!-- solutions -->
+                            <span class="rotator-item" data-index="2">
+                                <span class="rotator-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="6"></line><path d="M12 6a6 6 0 0 1 6 6c0 2.5-1.5 4.5-3 5.5V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1.5C7.5 16.5 6 14.5 6 12a6 6 0 0 1 6-6z"></path><line x1="9" y1="21" x2="15" y2="21"></line></svg>
+                                </span>
+                                <span class="rotator-word">solutions.</span>
+                            </span>
+                        </span>
+                    </span>
+                </h1>
+                <p class="hero-subtitle">2nd-year Computer Engineering student at Shree L. R. Tiwari College of Engineering, Mumbai. I learn by writing code and building practical projects.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="https://github.com/Dhruv9699" target="_blank" rel="noopener noreferrer" class="btn btn-outlined">GitHub</a>
+                    <a href="#contact" class="btn btn-outlined">Contact me</a>
+                </div>
+            </div>
+            <div class="currently-card">
+                <h3 class="currently-heading">Currently</h3>
+                <ul class="currently-list">
+                    <li class="currently-item">Solving DSA questions</li>
+                    <li class="currently-item">Learning about AI and generative AI</li>
+                    <li class="currently-item">Working on college projects</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content with Path Line -->
+    <main class="main-content">
+        <!-- Path Line -->
+        <div class="path-line" aria-hidden="true">
+            <div class="path-track"></div>
+            <div class="path-fill"></div>
+            <div class="path-tip"></div>
+            <div class="path-node" data-section="about"></div>
+            <div class="path-node" data-section="skills"></div>
+            <div class="path-node" data-section="projects"></div>
+            <div class="path-node" data-section="education"></div>
+            <div class="path-node" data-section="certifications"></div>
+        </div>
+
+        <!-- About Section -->
+        <section id="about" class="section fade-in-section">
+        <div class="section-container">
+            <h2 class="section-title">About me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a Computer Engineering student interested in programming and software development. I started with C and C++ in my first year, learned the basics of Data Structures and Algorithms, and explored HTML and CSS. Since then I have learned Java and Object-Oriented Programming, and I am now going deeper into Data Structures and Algorithms. I practice programming regularly and work on projects to improve my problem-solving. I prefer learning by writing code, experimenting with tools and building practical projects. I am still learning and improving.</p>
+                </div>
+                <div class="about-checklist">
+                    <div class="checklist-card">
+                        <ul class="checklist">
+                            <li>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Started with C and C++ in first year</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Learned Java and OOP</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Practicing DSA regularly</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Learning by building projects</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section fade-in-section">
+        <div class="section-container">
+            <div class="skills-header">
+                <h2 class="section-title">Skills</h2>
+                <p class="skills-subtitle">What I've learned and what I'm still exploring.</p>
+            </div>
+            <div class="skills-bento">
+                <div class="skill-card skill-card-glow" data-col="2">
+                    <div class="skill-icon-tile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="skill-card-title">Programming Languages</h3>
+                    <div class="skill-chips">
+                        <span class="chip">C</span>
+                        <span class="chip">C++</span>
+                        <span class="chip">Java</span>
+                        <span class="chip">SQL</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card skill-card-glow" data-col="4">
+                    <div class="skill-icon-tile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h3 class="skill-card-title">Computer Science Concepts</h3>
+                    <div class="skill-chips">
+                        <span class="chip">Object-Oriented Programming (OOP)</span>
+                        <span class="chip">Data Structures</span>
+                        <span class="chip">Algorithms</span>
+                        <span class="chip">Problem Solving</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card skill-card-glow" data-col="2">
+                    <div class="skill-icon-tile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-card-title">Web Technologies</h3>
+                    <div class="skill-chips">
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card skill-card-glow" data-col="2">
+                    <div class="skill-icon-tile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-card-title">Development Tools</h3>
+                    <div class="skill-chips">
+                        <span class="chip">Git</span>
+                        <span class="chip">GitHub</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card skill-card-glow" data-col="2">
+                    <div class="skill-icon-tile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="skill-card-title">Other Learning Areas</h3>
+                    <div class="skill-chips">
+                        <span class="chip">AI tools</span>
+                        <span class="chip">AI-assisted development</span>
+                        <span class="chip">Microsoft Excel</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card skill-card-practice" data-col="6">
+                    <div class="skill-icon-tile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <span class="skill-practice-label">In progress</span>
+                    <h3 class="skill-card-title">Currently practicing</h3>
+                    <p class="skill-practice-text">Solving Data Structures and Algorithms questions regularly, and building practical projects to learn by doing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section fade-in-section">
+        <div class="section-container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-content">
+                        <div class="project-left">
+                            <span class="project-tag">College Project</span>
+                            <h3 class="project-title">RuralPlan – Production Planning Support System for Rural Entrepreneurs</h3>
+                            <p class="project-description">Helps rural entrepreneurs make better production planning decisions using demand, weather and available resources.</p>
+                            <ul class="project-features">
+                                <li>Demand forecasting using a 3-month moving average</li>
+                                <li>Supabase for authentication and data</li>
+                                <li>Explored weather data integration</li>
+                                <li>Supports English, Hindi and Marathi</li>
+                                <li>Solves a practical problem for rural entrepreneurs</li>
+                            </ul>
+                            <div class="project-tech">
+                                <span class="tech-chip">Supabase</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Dhruv9699/ruralplan-aid" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="View GitHub repository" title="GitHub">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://ruralplan-aid-agt8.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="View live project" title="Live Demo">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-right">
+                            <a href="https://ruralplan-aid-agt8.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-image-link">
+                                <img src="assets/ruralplan.png" alt="RuralPlan homepage screenshot" class="project-image" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'project-image-placeholder\'>RuralPlan</div>';">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="section fade-in-section">
+        <div class="section-container">
+            <div class="tools-header">
+                <h2 class="section-title">Tools I use</h2>
+                <p class="tools-subtitle">AI tools that help me learn, build and present.</p>
+            </div>
+            <div class="marquee-wrapper">
+                <div class="marquee-container">
+                    <div class="marquee-track" id="marqueeTrack">
+                        <div class="tool-item">
+                            <div class="tool-logo-tile">
+                                <img src="assets/logos/claude.png" alt="" class="tool-logo" onerror="this.parentElement.outerHTML='<div class=\'logo-fallback\'>C</div>';">
+                            </div>
+                            <span class="tool-name">Claude</span>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo-tile">
+                                <img src="assets/logos/chatgpt.png" alt="" class="tool-logo" onerror="this.parentElement.outerHTML='<div class=\'logo-fallback\'>C</div>';">
+                            </div>
+                            <span class="tool-name">ChatGPT</span>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo-tile">
+                                <img src="assets/logos/kiro.png" alt="" class="tool-logo" onerror="this.parentElement.outerHTML='<div class=\'logo-fallback\'>K</div>';">
+                            </div>
+                            <span class="tool-name">Kiro</span>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo-tile">
+                                <img src="assets/logos/napkin.png" alt="" class="tool-logo" onerror="this.parentElement.outerHTML='<div class=\'logo-fallback\'>N</div>';">
+                            </div>
+                            <span class="tool-name">Napkin</span>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo-tile">
+                                <img src="assets/logos/wispr-flow.png" alt="" class="tool-logo" onerror="this.parentElement.outerHTML='<div class=\'logo-fallback\'>W</div>';">
+                            </div>
+                            <span class="tool-name">Wispr Flow</span>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo-tile">
+                                <img src="assets/logos/notebooklm.png" alt="" class="tool-logo" onerror="this.parentElement.outerHTML='<div class=\'logo-fallback\'>N</div>';">
+                            </div>
+                            <span class="tool-name">NotebookLM</span>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo-tile">
+                                <img src="assets/logos/gamma.png" alt="" class="tool-logo" onerror="this.parentElement.outerHTML='<div class=\'logo-fallback\'>G</div>';">
+                            </div>
+                            <span class="tool-name">Gamma</span>
+                        </div>
+                        <div class="tool-item">
+                            <div class="tool-logo-tile">
+                                <img src="assets/logos/canva.png" alt="" class="tool-logo" onerror="this.parentElement.outerHTML='<div class=\'logo-fallback\'>C</div>';">
+                            </div>
+                            <span class="tool-name">Canva</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="marquee-toggle" id="marqueeToggle" aria-label="Pause animation" aria-pressed="false">
+                    <svg class="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section fade-in-section">
+        <div class="section-container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-card">
+                <span class="education-tag">Currently pursuing</span>
+                <h3 class="education-title">B.Tech in Computer Engineering</h3>
+                <p class="education-subtitle">Shree L. R. Tiwari College of Engineering, Mumbai</p>
+                <p class="education-description">Currently pursuing Computer Engineering and building a strong foundation in programming and software development. Learning and practicing Java, OOP, DSA, C and C++. Also working on college projects and improving problem-solving and programming skills through regular coding practice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section fade-in-section">
+        <div class="section-container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="certifications-grid">
+                <div class="cert-card">
+                    <span class="cert-issuer">Udemy</span>
+                    <h3 class="cert-title">Learn C++ Programming - Beginner to Advance - Deep Dive in C++</h3>
+                    <div class="cert-details">
+                        <div class="cert-row">
+                            <span class="cert-label">Date</span>
+                            <span class="cert-value">December 2025</span>
+                        </div>
+                        <div class="cert-row">
+                            <span class="cert-label">Duration</span>
+                            <span class="cert-value">30.5 hours</span>
+                        </div>
+                        <div class="cert-row">
+                            <span class="cert-label">Credential ID</span>
+                            <span class="cert-value cert-id">UC-de7072ef-2235-4b63-99ef-1760961e6ac8</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outlined cert-btn" data-cert="assets/certificates/cpp-udemy.png" data-cert-title="Learn C++ Programming - Beginner to Advance - Deep Dive in C++" data-cert-url="https://ude.my/UC-de7072ef-2235-4b63-99ef-1760961e6ac8">View credential</button>
+                </div>
+
+                <div class="cert-card">
+                    <span class="cert-issuer">Udemy</span>
+                    <h3 class="cert-title">Microsoft Excel Hindi - Beginner to Advanced - हिंदी</h3>
+                    <div class="cert-details">
+                        <div class="cert-row">
+                            <span class="cert-label">Date</span>
+                            <span class="cert-value">June 2025</span>
+                        </div>
+                        <div class="cert-row">
+                            <span class="cert-label">Duration</span>
+                            <span class="cert-value">7.5 hours</span>
+                        </div>
+                        <div class="cert-row">
+                            <span class="cert-label">Credential ID</span>
+                            <span class="cert-value cert-id">UC-26ca4189-a485-43ae-b2ac-9e2c9283a4cc</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outlined cert-btn" data-cert="assets/certificates/excel-udemy.png" data-cert-title="Microsoft Excel Hindi - Beginner to Advanced - हिंदी" data-cert-url="https://ude.my/UC-26ca4189-a485-43ae-b2ac-9e2c9283a4cc">View credential</button>
+                </div>
+
+                <div class="cert-card">
+                    <span class="cert-issuer">be10X</span>
+                    <h3 class="cert-title">AI Tools & Claude Workshop</h3>
+                    <div class="cert-details">
+                        <div class="cert-row">
+                            <span class="cert-label">Date</span>
+                            <span class="cert-value">13 September 2026</span>
+                        </div>
+                        <div class="cert-row">
+                            <span class="cert-label">Duration</span>
+                            <span class="cert-value">3 hours</span>
+                        </div>
+                        <p class="cert-description">Covered AI tools and Claude for presentations, data analysis, coding and debugging.</p>
+                    </div>
+                    <button class="btn btn-outlined cert-btn" data-cert="assets/certificates/be10x-ai-workshop.png" data-cert-title="AI Tools & Claude Workshop">View credential</button>
+                </div>
+
+                <div class="cert-card">
+                    <span class="cert-issuer">Shree L. R. Tiwari College of Engineering</span>
+                    <h3 class="cert-title">Certificate of Appreciation - Smart India Hackathon 2026 (Internal Hackathon)</h3>
+                    <div class="cert-details">
+                        <div class="cert-row">
+                            <span class="cert-label">Date</span>
+                            <span class="cert-value">29 August 2026</span>
+                        </div>
+                        <div class="cert-row">
+                            <span class="cert-label">Team</span>
+                            <span class="cert-value">AI Avengers</span>
+                        </div>
+                        <p class="cert-description">Recognized among the Top 50 teams selected for Smart India Hackathon 2026.</p>
+                    </div>
+                    <button class="btn btn-outlined cert-btn" data-cert="assets/certificates/sih-hackathon.png" data-cert-title="Certificate of Appreciation - Smart India Hackathon 2026 (Internal Hackathon)">View credential</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Modal -->
+    <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" style="display: none;">
+        <div class="cert-modal-overlay"></div>
+        <div class="cert-modal-panel">
+            <div class="cert-modal-header">
+                <h3 class="cert-modal-title" id="certModalTitle"></h3>
+                <button class="cert-modal-close" aria-label="Close certificate viewer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="cert-modal-image-container">
+                <img src="" alt="" class="cert-modal-image" id="certModalImage">
+                <span class="cert-zoom-hint">Click to zoom</span>
+            </div>
+            <div class="cert-modal-actions">
+                <a href="" target="_blank" rel="noopener noreferrer" class="btn btn-primary cert-modal-btn" id="certModalUdemyBtn" style="display: none;">Open on Udemy</a>
+                <a href="" download class="btn btn-outlined cert-modal-btn" id="certModalDownloadBtn">Download image</a>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section fade-in-section contact-section">
+        <div class="contact-panel" id="contactPanel">
+            <div class="contact-content">
+                <h2 class="contact-title">Let's connect</h2>
+                <p class="contact-subtitle">Open to learning, projects and good conversations.</p>
+                
+                <div class="contact-buttons">
+                    <a href="https://github.com/Dhruv9699" target="_blank" rel="noopener noreferrer" class="btn contact-btn" aria-label="Visit my GitHub profile">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/dhruv-joshi-961132435" target="_blank" rel="noopener noreferrer" class="btn contact-btn" aria-label="Connect with me on LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                        <span>LinkedIn</span>
+                    </a>
+                    
+                    <a href="mailto:dhruvjoshi2597@gmail.com" class="btn contact-btn" aria-label="Send me an email">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>dhruvjoshi2597@gmail.com</span>
+                    </a>
+                    
+                    <a href="assets/Dhruv_Joshi_Resume.pdf" download="Dhruv_Joshi_Resume.pdf" class="btn contact-btn contact-btn-dark" aria-label="Download my resume">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-new">
+        <div class="footer-container-new">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo-row">
+                        <div class="logo"></div>
+                        <span class="footer-name">Dhruv Joshi</span>
+                    </div>
+                    <p class="footer-tagline">Computer Engineering student. Learning to build software.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Explore</h4>
+                        <ul class="footer-link-list">
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#education">Education</a></li>
+                            <li><a href="#certifications">Certifications</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Projects</h4>
+                        <ul class="footer-link-list">
+                            <li><a href="https://ruralplan-aid-agt8.vercel.app/" target="_blank" rel="noopener noreferrer">RuralPlan (live demo)</a></li>
+                            <li><a href="https://github.com/Dhruv9699/ruralplan-aid" target="_blank" rel="noopener noreferrer">RuralPlan (code)</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Connect</h4>
+                        <ul class="footer-link-list">
+                            <li><a href="https://github.com/Dhruv9699" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                            <li><a href="https://www.linkedin.com/in/dhruv-joshi-961132435" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                            <li><a href="mailto:dhruvjoshi2597@gmail.com">Email</a></li>
+                            <li><a href="assets/Dhruv_Joshi_Resume.pdf" download="Dhruv_Joshi_Resume.pdf">Resume</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column footer-social">
+                        <h4 class="footer-column-title">Social</h4>
+                        <div class="footer-social-icons">
+                            <a href="https://github.com/Dhruv9699" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/dhruv-joshi-961132435" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </a>
+                            <a href="mailto:dhruvjoshi2597@gmail.com" class="footer-icon-link" aria-label="Email">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span class="footer-copyright">© 2026 Dhruv Joshi</span>
+                <span class="footer-built">Built with HTML, CSS and JavaScript</span>
+                <div class="footer-theme-toggle">
+                    <button class="footer-theme-btn" data-theme="system" aria-label="System theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </button>
+                    <button class="footer-theme-btn" data-theme="light" aria-label="Light theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                    <button class="footer-theme-btn active" data-theme="dark" aria-label="Dark theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
