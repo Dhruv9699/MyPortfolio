@@ -2,8 +2,7 @@
 
 A modern, responsive portfolio website showcasing my journey as a Computer Engineering student, featuring projects, skills, certifications, and AI tools I use.
 
-**Live Demo:** [View Portfolio](https://dhruv9699.github.io/MyPortfolio/) *(Coming soon)*
-
+**Live Demo:** [View Portfolio](https://myportfolio-dhruv-joshi-27.vercel.app/)
 ---
 
 ## 📋 Table of Contents
