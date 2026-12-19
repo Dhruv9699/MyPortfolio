@@ -268,44 +268,35 @@
     <section id="projects" class="section fade-in-section">
         <div class="section-container">
             <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-content">
-                        <div class="project-left">
-                            <span class="project-tag">College Project</span>
-                            <h3 class="project-title">RuralPlan – Production Planning Support System for Rural Entrepreneurs</h3>
-                            <p class="project-description">Helps rural entrepreneurs make better production planning decisions using demand, weather and available resources.</p>
-                            <ul class="project-features">
-                                <li>Demand forecasting using a 3-month moving average</li>
-                                <li>Supabase for authentication and data</li>
-                                <li>Explored weather data integration</li>
-                                <li>Supports English, Hindi and Marathi</li>
-                                <li>Solves a practical problem for rural entrepreneurs</li>
-                            </ul>
-                            <div class="project-tech">
-                                <span class="tech-chip">Supabase</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Dhruv9699/ruralplan-aid" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="View GitHub repository" title="GitHub">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                    </svg>
-                                </a>
-                                <a href="https://ruralplan-aid-agt8.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-icon-link" aria-label="View live project" title="Live Demo">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                        <polyline points="15 3 21 3 21 9"></polyline>
-                                        <line x1="10" y1="14" x2="21" y2="3"></line>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="project-right">
-                            <a href="https://ruralplan-aid-agt8.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-image-link">
-                                <img src="assets/ruralplan.png" alt="RuralPlan homepage screenshot" class="project-image" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'project-image-placeholder\'>RuralPlan</div>';">
-                            </a>
-                        </div>
+            <div class="projects-carousel-wrapper">
+                <div class="projects-carousel" id="projectsCarousel" aria-label="Projects carousel" aria-live="polite" tabindex="0">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Cards rendered by JS -->
                     </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous project">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <div class="carousel-dots" id="carouselDots" role="tablist">
+                        <!-- Dots rendered by JS -->
+                    </div>
+                    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next project">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="carousel-play-pause" id="carouselPlayPause" aria-label="Pause carousel" aria-pressed="false">
+                        <svg class="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </div>
@@ -577,8 +568,10 @@
                     <div class="footer-column">
                         <h4 class="footer-column-title">Projects</h4>
                         <ul class="footer-link-list">
-                            <li><a href="https://ruralplan-aid-agt8.vercel.app/" target="_blank" rel="noopener noreferrer">RuralPlan (live demo)</a></li>
+                            <li><a href="https://ruralplan-aid-agt8.vercel.app/" target="_blank" rel="noopener noreferrer">RuralPlan (live)</a></li>
                             <li><a href="https://github.com/Dhruv9699/ruralplan-aid" target="_blank" rel="noopener noreferrer">RuralPlan (code)</a></li>
+                            <li><a href="https://nextcut-salon-barber-booking-platfo-henna.vercel.app/" target="_blank" rel="noopener noreferrer">Nextcut (live)</a></li>
+                            <li><a href="https://github.com/Dhruv9699/Nextcut-Salon-Barber-Booking-Platform" target="_blank" rel="noopener noreferrer">Nextcut (code)</a></li>
                         </ul>
                     </div>
                     

@@ -1,3 +1,355 @@
+// ===== Projects Data =====
+const projectsData = [
+    {
+        title: "RuralPlan – Production Planning Support System for Rural Entrepreneurs",
+        badge: "College Project",
+        description: "Helps rural entrepreneurs make better production planning decisions using demand, weather and available resources.",
+        bullets: [
+            "Demand forecasting using a 3-month moving average",
+            "Supabase for authentication and data",
+            "Explored weather data integration",
+            "Supports English, Hindi and Marathi",
+            "Solves a practical problem for rural entrepreneurs"
+        ],
+        techTags: ["Supabase"],
+        image: "assets/ruralplan.png",
+        liveUrl: "https://ruralplan-aid-agt8.vercel.app/",
+        githubUrl: "https://github.com/Dhruv9699/ruralplan-aid"
+    },
+    {
+        title: "Nextcut: Salon and Barber Booking Platform",
+        badge: "Full-Stack Project",
+        description: "Booking platform where customers find salons, choose a barber, see live free slots and book, and owners manage their shop, team, bookings and UPI payments.",
+        bullets: [
+            "Per-barber calendars with PostgreSQL exclusion constraints, so double booking is impossible",
+            "Booking, cancel and payment rules enforced in SQL functions with Row Level Security",
+            "Separate shop and barber reviews, only after a completed booking",
+            "UPI QR payment with a hold timer and retry flow",
+            "Map pin picker with OpenStreetMap, plus a no-signup demo mode"
+        ],
+        techTags: ["React", "Vite", "Supabase", "PostgreSQL", "Leaflet"],
+        image: "assets/nextcut.png",
+        liveUrl: "https://nextcut-salon-barber-booking-platfo-henna.vercel.app/",
+        githubUrl: "https://github.com/Dhruv9699/Nextcut-Salon-Barber-Booking-Platform"
+    }
+];
+
+// ===== Projects Carousel =====
+(function() {
+    const carousel = document.getElementById('projectsCarousel');
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    const playPauseBtn = document.getElementById('carouselPlayPause');
+
+    if (!carousel || !track) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const AUTO_ADVANCE_INTERVAL = 5000;
+
+    let currentIndex = 0;
+    let isPaused = false;
+    let autoAdvanceTimer = null;
+    let progressRafId = null;
+    let progressStart = 0;
+    let cards = [];
+    let dots = [];
+
+    // ── drag / swipe state ────────────────────────────────────────────────────
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragDeltaX = 0;
+    let dragRafId = null;
+    let translateBase = 0;   // translateX before the current drag started
+    // A gesture counts as a "click" only if the pointer barely moved
+    const DRAG_CLICK_THRESHOLD = 6; // px
+
+    // ── Render ────────────────────────────────────────────────────────────────
+    function render() {
+        track.innerHTML = '';
+        dotsContainer.innerHTML = '';
+
+        projectsData.forEach((project, index) => {
+            const card = document.createElement('div');
+            card.className = `carousel-card${index === 0 ? ' active' : ''}`;
+            card.setAttribute('role', 'tabpanel');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('aria-label',
+                `Project ${index + 1} of ${projectsData.length}: ${project.title}`);
+
+            card.innerHTML = `
+                <div class="carousel-card-content">
+                    <div class="carousel-card-left">
+                        <span class="project-badge">${project.badge}</span>
+                        <h3 class="project-title">${project.title}</h3>
+                        <p class="project-description">${project.description}</p>
+                        <ul class="project-bullets">
+                            ${project.bullets.map(b => `<li>${b}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="carousel-card-right">
+                        <div class="carousel-card-image-wrapper">
+                            <img src="${project.image}"
+                                 alt="${project.title} screenshot"
+                                 class="carousel-card-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="carousel-card-placeholder" style="display:none;">${project.title.split(':')[0]}</div>
+                        </div>
+                        <div class="carousel-card-footer">
+                            <div class="project-tech-tags">
+                                ${project.techTags.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+                            </div>
+                            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer"
+                               class="project-github-btn"
+                               aria-label="View GitHub repository for ${project.title}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-progress-bar">
+                    <div class="carousel-progress-fill"></div>
+                </div>
+            `;
+
+            track.appendChild(card);
+        });
+
+        cards = Array.from(track.querySelectorAll('.carousel-card'));
+
+        projectsData.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.className = `carousel-dot${index === 0 ? ' active' : ''}`;
+            dot.setAttribute('role', 'tab');
+            dot.setAttribute('aria-label', `Go to project ${index + 1}`);
+            dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+            dotsContainer.appendChild(dot);
+        });
+
+        dots = Array.from(dotsContainer.querySelectorAll('.carousel-dot'));
+    }
+
+    // ── Geometry ──────────────────────────────────────────────────────────────
+    function getCardStep() {
+        if (!cards.length) return 0;
+        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+        return cards[0].offsetWidth + gap;
+    }
+
+    function translateForIndex(index) {
+        return -index * getCardStep();
+    }
+
+    function applyTranslate(x, animated) {
+        track.style.transition = animated ? '' : 'none';
+        track.style.transform = `translateX(${x}px)`;
+        if (!animated) {
+            // force reflow so the next assignment re-enables the transition
+            track.offsetHeight; // eslint-disable-line no-unused-expressions
+            track.style.transition = '';
+        }
+    }
+
+    // ── Slide ─────────────────────────────────────────────────────────────────
+    function goToSlide(index, instant) {
+        if (index < 0) index = projectsData.length - 1;
+        if (index >= projectsData.length) index = 0;
+
+        currentIndex = index;
+        translateBase = translateForIndex(currentIndex);
+        applyTranslate(translateBase, !instant && !prefersReducedMotion);
+
+        cards.forEach((card, i) => card.classList.toggle('active', i === currentIndex));
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+            dot.setAttribute('aria-selected', String(i === currentIndex));
+        });
+
+        // Restart the timer (never pauses on nav — only on the pause button)
+        if (!isPaused && !prefersReducedMotion) {
+            startAutoAdvance();
+        } else {
+            resetProgressBar();
+        }
+    }
+
+    // ── Progress bar ──────────────────────────────────────────────────────────
+    function resetProgressBar() {
+        const fill = cards[currentIndex] && cards[currentIndex].querySelector('.carousel-progress-fill');
+        if (fill) fill.style.width = '0%';
+    }
+
+    function runProgress() {
+        if (isPaused || prefersReducedMotion) return;
+
+        const fill = cards[currentIndex] && cards[currentIndex].querySelector('.carousel-progress-fill');
+        if (!fill) return;
+
+        const elapsed = Date.now() - progressStart;
+        const pct = Math.min((elapsed / AUTO_ADVANCE_INTERVAL) * 100, 100);
+        fill.style.width = `${pct}%`;
+
+        if (pct < 100) {
+            progressRafId = requestAnimationFrame(runProgress);
+        }
+    }
+
+    // ── Auto-advance ──────────────────────────────────────────────────────────
+    function stopAutoAdvance() {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+        if (progressRafId) {
+            cancelAnimationFrame(progressRafId);
+            progressRafId = null;
+        }
+    }
+
+    function startAutoAdvance() {
+        stopAutoAdvance();
+        if (isPaused || prefersReducedMotion) return;
+
+        resetProgressBar();
+        progressStart = Date.now();
+        progressRafId = requestAnimationFrame(runProgress);
+
+        autoAdvanceTimer = setTimeout(() => {
+            goToSlide(currentIndex + 1, false);
+        }, AUTO_ADVANCE_INTERVAL);
+    }
+
+    // ── Pause / Play button ───────────────────────────────────────────────────
+    function togglePause() {
+        isPaused = !isPaused;
+        const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+        const playIcon  = playPauseBtn.querySelector('.play-icon');
+
+        if (isPaused) {
+            stopAutoAdvance();
+            pauseIcon.style.display = 'none';
+            playIcon.style.display  = 'block';
+            playPauseBtn.setAttribute('aria-label', 'Play carousel');
+            playPauseBtn.setAttribute('aria-pressed', 'true');
+        } else {
+            pauseIcon.style.display = 'block';
+            playIcon.style.display  = 'none';
+            playPauseBtn.setAttribute('aria-label', 'Pause carousel');
+            playPauseBtn.setAttribute('aria-pressed', 'false');
+            startAutoAdvance();
+        }
+    }
+
+    // ── Drag / swipe ──────────────────────────────────────────────────────────
+    function getClientX(e) {
+        return e.touches ? e.touches[0].clientX : e.clientX;
+    }
+
+    function onDragStart(e) {
+        if (prefersReducedMotion) return;
+        isDragging = true;
+        dragStartX = getClientX(e);
+        dragDeltaX = 0;
+        translateBase = translateForIndex(currentIndex);
+        track.style.transition = 'none';
+        // Keep auto-advance running during drag — do NOT stopAutoAdvance()
+    }
+
+    function onDragMove(e) {
+        if (!isDragging) return;
+        dragDeltaX = getClientX(e) - dragStartX;
+
+        const next = translateBase + dragDeltaX;
+        // rAF-throttle the DOM write
+        cancelAnimationFrame(dragRafId);
+        dragRafId = requestAnimationFrame(() => {
+            track.style.transform = `translateX(${next}px)`;
+        });
+    }
+
+    function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        cancelAnimationFrame(dragRafId);
+        track.style.transition = '';
+
+        const step = getCardStep();
+        if (step > 0 && Math.abs(dragDeltaX) > step * 0.2) {
+            goToSlide(dragDeltaX < 0 ? currentIndex + 1 : currentIndex - 1, false);
+        } else {
+            // snap back
+            applyTranslate(translateBase, !prefersReducedMotion);
+        }
+    }
+
+    // ── Listeners ─────────────────────────────────────────────────────────────
+    function setupListeners() {
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1, false));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1, false));
+        playPauseBtn.addEventListener('click', togglePause);
+
+        dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i, false)));
+
+        // Keyboard
+        carousel.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft')  { e.preventDefault(); goToSlide(currentIndex - 1, false); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); goToSlide(currentIndex + 1, false); }
+        });
+
+        // Touch
+        carousel.addEventListener('touchstart',  onDragStart, { passive: true });
+        carousel.addEventListener('touchmove',   onDragMove,  { passive: true });
+        carousel.addEventListener('touchend',    onDragEnd);
+        carousel.addEventListener('touchcancel', onDragEnd);
+
+        // Mouse drag
+        carousel.addEventListener('mousedown', onDragStart);
+        window.addEventListener('mousemove',   onDragMove);
+        window.addEventListener('mouseup',     () => { if (isDragging) onDragEnd(); });
+
+        // Block browser's native image drag
+        track.addEventListener('dragstart', e => e.preventDefault());
+
+        // Card click — opens liveUrl; ignores GitHub button; ignores drags
+        cards.forEach((card, index) => {
+            card.addEventListener('click', e => {
+                // Let GitHub button handle itself
+                if (e.target.closest('.project-github-btn')) return;
+                // Don't treat a swipe/drag as a click
+                if (Math.abs(dragDeltaX) > DRAG_CLICK_THRESHOLD) return;
+
+                const project = projectsData[index];
+                if (project.liveUrl) {
+                    window.open(project.liveUrl, '_blank', 'noopener noreferrer');
+                }
+            });
+        });
+
+        // Tab-visibility: pause while hidden, resume when visible
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopAutoAdvance();
+            } else if (!isPaused && !prefersReducedMotion) {
+                startAutoAdvance();
+            }
+        });
+
+        // Resize: recalculate position
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => goToSlide(currentIndex, true), 150);
+        });
+    }
+
+    // ── Init ──────────────────────────────────────────────────────────────────
+    render();
+    setupListeners();
+    if (!prefersReducedMotion) startAutoAdvance();
+})();
+
 // ===== Theme Management =====
 const themeButtons = document.querySelectorAll('.theme-btn, .footer-theme-btn');
 const html = document.documentElement;
