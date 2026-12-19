@@ -251,15 +251,16 @@ npx netlify deploy --prod --dir=.
 ## 📸 Screenshots
 
 ### Desktop View (Dark Theme)
-![Hero Section](https://via.placeholder.com/800x400?text=Desktop+Dark+Theme)
+<img src="assets/portfolio-dark.png" alt="Desktop dark theme" width="800">
+
+### Desktop View (Light Theme)
+<img src="assets/portfolio-light.png" alt="Desktop light theme" width="800">
 
 ### Mobile View
-![Mobile Responsive](https://via.placeholder.com/400x800?text=Mobile+View)
+<img src="assets/portfolio-mobile.png" alt="Mobile view" width="300">
 
-### Light Theme
-![Light Theme](https://via.placeholder.com/800x400?text=Light+Theme)
-
-> **Note:** Add actual screenshots to your repository and update these links
+### Projects Section
+<img src="assets/portfolio-projects.png" alt="Projects section" width="800">
 
 ---
 
